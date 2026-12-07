@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Wealth Managers</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <header class="dashboard-header">
+
+        <h2>Bank Management System</h2>
+
+        <a href="/owner">Logout</a>
+
+    </header>
+
+    <div class="owner-layout">
+
+        <aside class="owner-sidebar">
+
+            <h3>Management</h3>
+
+            <a href="/owner/dashboard">Dashboard</a>
+            <a href="/owner/customers">Customers</a>
+            <a href="/owner/employees">Employees</a>
+            <a href="/owner/branches">Branches</a>
+            <a href="/owner/supervisors">Supervisors</a>
+            <a href="/owner/wealth-managers" class="active">Wealth Managers</a>
+
+        </aside>
+
+        <main class="owner-content">
+
+            <h1>Manage Wealth Managers</h1>
+
+            <p>View and manage wealth managers and their customer portfolios.</p>
+
+            {% if request.args.get("error") == "duplicate" %}
+
+                <div class="management-error">
+                    This wealth manager ID already exists.
+                </div>
+
+            {% elif request.args.get("error") == "invalid" %}
+
+                <div class="management-error">
+                    Please enter valid wealth manager information.
+                </div>
+
+            {% elif request.args.get("error") == "ineligible" %}
+
+                <div class="management-error">
+                    This employee is not eligible or is already
+                    registered as a wealth manager.
+                </div>
+
+            {% elif request.args.get("error") == "manager_in_use" %}
+
+                <div class="management-error">
+                    Cannot delete this wealth manager because
+                    customers are currently assigned to them.
+                </div>
+
+            {% elif request.args.get("error") == "delete_failed" %}
+
+                <div class="management-error">
+                    Unable to delete this wealth manager.
+                </div>
+
+            {% endif %}
+
+            <div class="management-toolbar">
+
+                <input type="text"
+                       id="wealthManagerSearch"
+                       placeholder="Search by ID or name">
+
+                <button class="add-button" id="addWealthManagerButton">
+                    + Add Wealth Manager
+                </button>
+
+            </div>
+
+            <section class="dashboard-card management-form"
+                     id="addWealthManagerForm" hidden>
+
+                <h2>Add New Wealth Manager</h2>
+
+                <form action="/owner/wealth-managers/add" method="POST">
+
+                    <div class="form-grid">
+
+                        <div>
+                            <label for="wealthManagerId">
+                                Wealth Manager ID
+                            </label>
+
+                            <input type="number"
+                                id="wealthManagerId"
+                                name="wealthManagerId"
+                                min="1" max="2147483647"
+                                required>
+                        </div>
+
+                        <div>
+                            <label for="managerEmployeeId">
+                                Select Employee
+                            </label>
+
+                            <select id="managerEmployeeId"
+                                    name="managerEmployeeId"
+                                    required>
+
+                                <option value="">
+                                    Select an employee
+                                </option>
+
+                                {% for employee in eligible_employees %}
+
+                                    <option value="{{ employee.id }}">
+                                        {{ employee.name }} - {{ employee.employee_id }}
+                                    </option>
+
+                                {% endfor %}
+
+                            </select>
+                        </div>
+
+                    </div>
+
+                    {% if not eligible_employees %}
+
+                        <p>No eligible employees available.
+                        Create or update an employee with the
+                        Wealth Manager role first.</p>
+
+                    {% endif %}
+
+                    <div class="form-actions">
+
+                        <button type="submit" class="add-button"
+                                {% if not eligible_employees %}disabled{% endif %}>
+                            Create Wealth Manager
+                        </button>
+
+                        <button type="button"
+                                class="cancel-button"
+                                id="cancelWealthManagerButton">
+                            Cancel
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <section class="dashboard-card management-form"
+                     id="editWealthManagerForm" hidden>
+
+                <h2>Edit Wealth Manager</h2>
+
+                <form action="/owner/wealth-managers/edit" method="POST">
+
+                    <div class="form-grid">
+
+                        <div>
+                            <label for="editWealthManagerId">
+                                Wealth Manager ID
+                            </label>
+
+                            <input type="number"
+                                id="editWealthManagerId"
+                                name="wealthManagerId"
+                                readonly required>
+                        </div>
+
+                        <div>
+                            <label for="editManagerEmployeeId">
+                                Assigned Employee
+                            </label>
+
+                            <select id="editManagerEmployeeId"
+                                    name="managerEmployeeId"
+                                    required>
+
+                                {% for employee in manager_employees %}
+
+                                    <option value="{{ employee.id }}">
+                                        {{ employee.name }} - {{ employee.employee_id }}
+                                    </option>
+
+                                {% endfor %}
+
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button type="submit" class="edit-button">
+                            Save Changes
+                        </button>
+
+                        <button type="button"
+                                class="cancel-button"
+                                onclick="closeEditWealthManager()">
+                            Cancel
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <section class="dashboard-card">
+
+                <h2>Wealth Manager Records</h2>
+
+                <p>Total Wealth Managers: {{ wealth_managers|length }}</p>
+
+                <div class="table-container">
+
+                    <table class="data-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Manager ID</th>
+                                <th>Name</th>
+                                <th>Employee ID</th>
+                                <th>Branch ID</th>
+                                <th>Customers Managed</th>
+                                <th>Money Managed</th>
+                                <th>Actions</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for manager in wealth_managers %}
+
+                            <tr>
+
+                                <td>{{ manager.wealth_manager_id }}</td>
+
+                                <td>{{ manager.name }}</td>
+
+                                <td>{{ manager.employee_id }}</td>
+
+                                <td>{{ manager.branch_id }}</td>
+
+                                <td>{{ manager.num_customers }}</td>
+
+                                <td>${{ "{:,.2f}".format(manager.money_managed) }}</td>
+
+                                <td>
+
+                                    <button type="button"
+                                            class="edit-button"
+                                            data-manager-id="{{ manager.wealth_manager_id }}"
+                                            data-employee-id="{{ manager.id }}"
+                                            onclick="openEditWealthManager(this)">
+                                        Edit
+                                    </button>
+
+                                    <form action="/owner/wealth-managers/delete/{{ manager.wealth_manager_id }}"
+                                        method="POST"
+                                        class="delete-form"
+                                        onsubmit="return confirm('Are you sure you want to delete this wealth manager?');">
+
+                                        <button type="submit" class="delete-button">
+                                            Delete
+                                        </button>
+
+                                    </form>
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <footer>
+
+        <p>&copy; 2026 Bank Management System</p>
+
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

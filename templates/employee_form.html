@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ "Edit Employee" if employee else "Add Employee" }}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="dashboard-header">
+        <h2>Bank Management System</h2>
+        <a href="/owner/dashboard">Dashboard</a>
+    </header>
+
+    <main class="login-container">
+
+        <div class="login-card">
+
+            <h1>{{ "Edit Employee" if employee else "Add Employee" }}</h1>
+
+            <p>
+                {{ "Update employee information." if employee
+                   else "Hire a new bank employee." }}
+            </p>
+
+            <form method="POST">
+
+                <label for="id">Internal ID</label>
+
+                <input type="number" id="id" name="id"
+                       min="1" max="2147483647"
+                       value="{{ employee.id if employee else '' }}"
+                       {% if employee %}readonly{% endif %}
+                       required>
+
+                <label for="employeeId">Employee ID</label>
+
+                <input type="text" id="employeeId"
+                       name="employeeId" maxlength="10"
+                       value="{{ employee.employee_id if employee else '' }}"
+                       required>
+
+                <label for="employeeName">Employee Name</label>
+
+                <input type="text" id="employeeName"
+                       name="employeeName" maxlength="60"
+                       value="{{ employee.name if employee else '' }}"
+                       required>
+
+                <label for="role">Job Role</label>
+
+                <select id="role" name="role" required>
+
+                    <option value="">Select a role</option>
+
+                    {% for role in roles %}
+
+                        <option value="{{ role }}"
+                            {% if employee and employee.role == role %}
+                                selected
+                            {% endif %}>
+                            {{ role }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <label for="salary">Annual Salary ($)</label>
+
+                <input type="number" id="salary" name="salary"
+                       min="0" step="0.01" max="99999999.99"
+                       value="{{ employee.salary if employee else '' }}"
+                       required>
+
+                <label for="dob">Date of Birth</label>
+
+                <input type="date" id="dob" name="dob"
+                       value="{{ employee.dob if employee else '' }}"
+                       required>
+
+                <label for="branchId">Branch</label>
+
+                <select id="branchId" name="branchId" required>
+
+                    <option value="">Select a branch</option>
+
+                    {% for branch in branches %}
+
+                        <option value="{{ branch.branch_id }}"
+                            {% if employee and employee.branch_id == branch.branch_id %}
+                                selected
+                            {% endif %}>
+                            Branch {{ branch.branch_id }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <label for="supervisorId">Supervisor</label>
+
+                <select id="supervisorId" name="supervisorId" required>
+
+                    <option value="">Select a supervisor</option>
+
+                    {% for supervisor in supervisors %}
+
+                        <option value="{{ supervisor.sid }}"
+                            {% if employee and employee.sid == supervisor.sid %}
+                                selected
+                            {% endif %}>
+                            {{ supervisor.name }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <button type="submit" class="login-button">
+                    {{ "Save Changes" if employee else "Hire Employee" }}
+                </button>
+
+            </form>
+
+            {% if error %}
+                <p class="error-message">{{ error }}</p>
+            {% endif %}
+
+            <a href="/owner/employees" class="back-link">
+                Back to Employees
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Bank Management System</p>
+    </footer>
+
+</body>
+</html>

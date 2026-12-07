@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Employees</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="dashboard-header">
+        <h2>Bank Management System</h2>
+        <a href="/owner">Logout</a>
+    </header>
+
+    <div class="owner-layout">
+
+        <!-- Sidebar Navigation -->
+        <aside class="owner-sidebar">
+
+            <h3>Management</h3>
+
+            <a href="/owner/dashboard">Dashboard</a>
+            <a href="/owner/customers">Customers</a>
+            <a href="/owner/employees" class="active">Employees</a>
+            <a href="/owner/branches">Branches</a>
+            <a href="/owner/supervisors">Supervisors</a>
+            <a href="/owner/wealth-managers">Wealth Managers</a>
+
+        </aside>
+
+        <main class="owner-content">
+
+            <h1>Manage Employees</h1>
+            <p>View and manage bank employees.</p>
+
+            {% if request.args.get("error") == "wealth_manager" %}
+
+                <div class="management-error">
+                    Cannot delete this employee because they have
+                    an associated wealth manager record.
+                </div>
+
+            {% elif request.args.get("error") == "delete_failed" %}
+
+                <div class="management-error">
+                    Unable to delete this employee.
+                </div>
+
+            {% endif %}
+
+            <!-- Employee Management Controls -->
+            <div class="management-toolbar">
+
+                <input type="text"
+                       id="employeeSearch"
+                       placeholder="Search by name, ID or role">
+
+                <a href="/owner/employees/add" class="add-button">
+                    + Add Employee
+                </a>
+
+            </div>
+
+            <!-- Employee Records -->
+            <section class="dashboard-card">
+
+                <h2>Employee Records</h2>
+
+                <p>Total Employees: {{ employees|length }}</p>
+
+                <div class="table-container">
+
+                    <table class="data-table">
+
+                        <thead>
+                            <tr>
+                                <th>Employee ID</th>
+                                <th>Name</th>
+                                <th>Role</th>
+                                <th>Salary</th>
+                                <th>Date of Birth</th>
+                                <th>Branch ID</th>
+                                <th>Supervisor</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for employee in employees %}
+
+                            <tr>
+                                <td>{{ employee.employee_id }}</td>
+
+                                <td>{{ employee.name }}</td>
+
+                                <td>{{ employee.role }}</td>
+
+                                <td>
+                                    ${{ "{:,.2f}".format(employee.salary) }}
+                                </td>
+
+                                <td>{{ employee.dob }}</td>
+
+                                <td>{{ employee.branch_id }}</td>
+
+                                <td>
+                                    {{ employee.supervisor_name or "Unassigned" }}
+                                </td>
+
+                                <td>
+                                    <a href="/owner/employees/edit/{{ employee.id }}"class="edit-button">
+                                        Edit
+                                    </a>
+
+                                    <form action="/owner/employees/delete/{{ employee.id }}"
+                                        method="POST"
+                                        class="delete-form"
+                                        onsubmit="return confirm('Are you sure you want to delete this employee? This action cannot be undone.');">
+
+                                        <button type="submit" class="delete-button">
+                                            Delete
+                                        </button>
+
+                                    </form>
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Bank Management System</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

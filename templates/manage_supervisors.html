@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Supervisors</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="dashboard-header">
+        <h2>Bank Management System</h2>
+        <a href="/owner">Logout</a>
+    </header>
+
+    <div class="owner-layout">
+
+        <aside class="owner-sidebar">
+
+            <h3>Management</h3>
+
+            <a href="/owner/dashboard">Dashboard</a>
+            <a href="/owner/customers">Customers</a>
+            <a href="/owner/employees">Employees</a>
+            <a href="/owner/branches">Branches</a>
+            <a href="/owner/supervisors" class="active">Supervisors</a>
+            <a href="/owner/wealth-managers">Wealth Managers</a>
+
+        </aside>
+
+        <main class="owner-content">
+
+            <h1>Manage Supervisors</h1>
+
+            <p>View and manage bank supervisors.</p>
+
+            {% if request.args.get("error") == "duplicate" %}
+
+                <div class="management-error">
+                    This supervisor ID already exists.
+                </div>
+
+            {% elif request.args.get("error") == "invalid" %}
+
+                <div class="management-error">
+                    Please enter valid supervisor information.
+                </div>
+
+            {% elif request.args.get("error") == "supervisor_in_use" %}
+
+                <div class="management-error">
+                    Cannot delete this supervisor because they have
+                    employees or branches assigned to them.
+                </div>
+
+            {% elif request.args.get("error") == "delete_failed" %}
+
+                <div class="management-error">
+                    Unable to delete this supervisor.
+                </div>
+
+            {% endif %}
+
+            <div class="management-toolbar">
+
+                <input type="text"
+                       id="supervisorSearch"
+                       placeholder="Search by supervisor ID or name">
+
+                <button class="add-button" id="addSupervisorButton">
+                    + Add Supervisor
+                </button>
+
+            </div>
+
+            <section class="dashboard-card management-form"
+                     id="editSupervisorForm" hidden>
+
+                <h2>Edit Supervisor</h2>
+
+                <form action="/owner/supervisors/edit" method="POST">
+
+                    <div class="form-grid">
+
+                        <div>
+                            <label for="editSupervisorId">Supervisor ID</label>
+
+                            <input type="number"
+                                id="editSupervisorId"
+                                name="supervisorId"
+                                readonly required>
+                        </div>
+
+                        <div>
+                            <label for="editSupervisorName">Supervisor Name</label>
+
+                            <input type="text"
+                                id="editSupervisorName"
+                                name="supervisorName"
+                                maxlength="60"
+                                required>
+                        </div>
+
+                        <div>
+                            <label for="editSupervisorAge">Age</label>
+
+                            <input type="number"
+                                id="editSupervisorAge"
+                                name="supervisorAge"
+                                min="18" max="100"
+                                required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button type="submit" class="edit-button">
+                            Save Changes
+                        </button>
+
+                        <button type="button"
+                                class="cancel-button"
+                                onclick="closeEditSupervisor()">
+                            Cancel
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <section class="dashboard-card">
+
+                <h2>Supervisor Records</h2>
+
+                <section class="dashboard-card management-form"
+                         id="addSupervisorForm" hidden>
+
+                    <h2>Add New Supervisor</h2>
+
+                    <form action="/owner/supervisors/add" method="POST">
+
+                        <div class="form-grid">
+
+                            <div>
+                                <label for="supervisorId">Supervisor ID</label>
+
+                                <input type="number"
+                                    id="supervisorId"
+                                    name="supervisorId"
+                                    min="1" max="2147483647"
+                                    required>
+                            </div>
+
+                            <div>
+                                <label for="supervisorName">Supervisor Name</label>
+
+                                <input type="text"
+                                    id="supervisorName"
+                                    name="supervisorName"
+                                    maxlength="60"
+                                    required>
+                            </div>
+
+                            <div>
+                                <label for="supervisorAge">Age</label>
+
+                                <input type="number"
+                                    id="supervisorAge"
+                                    name="supervisorAge"
+                                    min="18" max="100"
+                                    required>
+                            </div>
+
+                        </div>
+
+                        <div class="form-actions">
+
+                            <button type="submit" class="add-button">
+                                Create Supervisor
+                            </button>
+
+                            <button type="button"
+                                    class="cancel-button"
+                                    id="cancelSupervisorButton">
+                                Cancel
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <p>Total Supervisors: {{ supervisors|length }}</p>
+
+                <div class="table-container">
+
+                    <table class="data-table">
+
+                        <thead>
+                            <tr>
+                                <th>Supervisor ID</th>
+                                <th>Name</th>
+                                <th>Age</th>
+                                <th>Employees Managed</th>
+                                <th>Branches Managed</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for supervisor in supervisors %}
+
+                            <tr>
+
+                                <td>{{ supervisor.sid }}</td>
+
+                                <td>{{ supervisor.name }}</td>
+
+                                <td>{{ supervisor.age }}</td>
+
+                                <td>{{ supervisor.employee_count }}</td>
+
+                                <td>{{ supervisor.branch_count }}</td>
+
+                                <td>
+
+                                    <button type="button"
+                                            class="edit-button"
+                                            data-id="{{ supervisor.sid }}"
+                                            data-name="{{ supervisor.name }}"
+                                            data-age="{{ supervisor.age }}"
+                                            onclick="openEditSupervisor(this)">
+                                        Edit
+                                    </button>
+
+                                    <form action="/owner/supervisors/delete/{{ supervisor.sid }}"
+                                        method="POST"
+                                        class="delete-form"
+                                        onsubmit="return confirm('Are you sure you want to delete this supervisor?');">
+
+                                        <button type="submit" class="delete-button">
+                                            Delete
+                                        </button>
+
+                                    </form>
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Bank Management System</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

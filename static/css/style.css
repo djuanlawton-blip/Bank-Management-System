@@ -1,0 +1,560 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f1f5f9;
+    color: #102b49;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background-color: #102b49;
+    color: white;
+    padding: 20px 40px;
+}
+
+header h2 {
+    margin: 0;
+}
+
+main {
+    flex: 1;
+}
+
+.welcome {
+    text-align: center;
+    padding: 60px 20px 30px;
+}
+
+.welcome h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.welcome p {
+    color: #64748b;
+    font-size: 18px;
+}
+
+.portal-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 30px;
+}
+
+.portal-card {
+    background-color: white;
+    width: 350px;
+    padding: 35px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.portal-card:hover {
+    transform: translateY(-5px);
+}
+
+.portal-card p {
+    color: #64748b;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.portal-button {
+    display: block;
+    background-color: #164a91;
+    color: white;
+    padding: 14px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.portal-button:hover {
+    background-color: #102b49;
+}
+
+footer {
+    background-color: #102b49;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+.login-card .error-message {
+    color: red;
+    text-align: center;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+/* Customer Dashboard */
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dashboard-header a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.dashboard {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+.balance-card {
+    background-color: #164a91;
+    color: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin: 25px 0;
+}
+
+.balance-card h1 {
+    font-size: 42px;
+    margin: 15px 0;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.dashboard-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-card h2 {
+    margin-top: 0;
+}
+
+.dashboard-card p {
+    line-height: 1.8;
+}
+
+.operation-buttons {
+    display: flex;
+    gap: 20px;
+}
+
+/* Banking Operations */
+
+.dashboard-card form label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.dashboard-card form input[type="number"] {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 20px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.transaction-message {
+    background-color: #f1f5f9;
+    padding: 12px;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* Owner Dashboard Layout */
+
+.owner-layout {
+    display: flex;
+    flex: 1;
+}
+
+/* Sidebar */
+
+.owner-sidebar {
+    width: 230px;
+    background-color: #102b49;
+    color: white;
+    padding: 25px 15px;
+    flex-shrink: 0;
+}
+
+.owner-sidebar h3 {
+    padding-left: 15px;
+    margin-bottom: 25px;
+    color: #94a3b8;
+}
+
+.owner-sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 15px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.owner-sidebar a:hover,
+.owner-sidebar a.active {
+    background-color: #164a91;
+}
+
+/* Main Content */
+
+.owner-content {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+}
+
+.owner-content > h1 {
+    margin-top: 0;
+}
+
+.owner-content > p {
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+/* Statistics Cards */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border-left: 5px solid #164a91;
+}
+
+.stat-card h3 {
+    font-size: 16px;
+    color: #64748b;
+    margin-top: 0;
+}
+
+.stat-card h1 {
+    font-size: 36px;
+    margin-bottom: 0;
+}
+
+/* Quick Actions */
+
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+/* Responsive Layout */
+
+@media (max-width: 700px) {
+
+    .owner-layout {
+        flex-direction: column;
+    }
+
+    .owner-sidebar {
+        width: 100%;
+    }
+
+    .owner-content {
+        padding: 20px;
+    }
+
+}
+
+/* Management Toolbar */
+
+.management-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.management-toolbar input {
+    width: 350px;
+    max-width: 100%;
+    padding: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.management-toolbar input:focus {
+    outline: 2px solid #164a91;
+}
+
+/* Database Tables */
+
+.table-container {
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    text-align: left;
+}
+
+.data-table th {
+    background-color: #102b49;
+    color: white;
+    padding: 15px;
+}
+
+.data-table td {
+    padding: 15px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.data-table tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+.data-table tbody tr:hover {
+    background-color: #e2e8f0;
+}
+
+/* Management Buttons */
+
+.add-button,
+.edit-button,
+.delete-button {
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.add-button {
+    background-color: #16a34a;
+    padding: 14px 20px;
+}
+
+.edit-button {
+    background-color: #164a91;
+    padding: 9px 15px;
+}
+
+.delete-button {
+    background-color: #dc2626;
+    padding: 9px 15px;
+}
+
+.add-button:hover,
+.edit-button:hover,
+.delete-button:hover {
+    filter: brightness(0.85);
+}
+
+/* Add Customer Form */
+
+.login-card select {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 20px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 16px;
+    background-color: white;
+}
+
+.login-card select:focus {
+    outline: 2px solid #164a91;
+}
+
+.add-button {
+    text-decoration: none;
+    display: inline-block;
+}
+
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.login-card {
+    background-color: white;
+    width: 420px;
+    max-width: 100%;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.login-card h1 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.login-card p {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+.login-card label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.login-card input,
+.login-card select {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 20px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.login-button {
+    width: 100%;
+    padding: 14px;
+    background-color: #164a91;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #164a91;
+    text-decoration: none;
+}
+
+.edit-button {
+    text-decoration: none;
+    display: inline-block;
+}
+
+.login-card input[readonly] {
+    background-color: #e2e8f0;
+    color: #64748b;
+    cursor: not-allowed;
+}
+
+/* Delete Customer Form */
+
+.delete-form {
+    display: inline-block;
+    margin: 0;
+}
+
+.data-table td:last-child {
+    white-space: nowrap;
+}
+
+/* Management Error Messages */
+
+.management-error {
+    background-color: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fca5a5;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+/* Inline Management Forms */
+
+.management-form {
+    margin-bottom: 25px;
+}
+
+.management-form[hidden] {
+    display: none;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.form-grid label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.form-grid input,
+.form-grid select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.form-grid input:focus,
+.form-grid select:focus {
+    outline: 2px solid #164a91;
+}
+
+.form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.cancel-button {
+    background-color: #64748b;
+    color: white;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.cancel-button:hover {
+    background-color: #475569;
+}
+
+.form-grid input[readonly] {
+    background-color: #e2e8f0;
+    color: #64748b;
+    cursor: not-allowed;
+}

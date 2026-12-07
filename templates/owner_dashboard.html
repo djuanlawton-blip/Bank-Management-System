@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Owner Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="dashboard-header">
+        <h2>Bank Management System</h2>
+        <a href="/owner">Logout</a>
+    </header>
+
+    <div class="owner-layout">
+
+        <!-- Sidebar Navigation -->
+        <aside class="owner-sidebar">
+
+            <h3>Management</h3>
+
+            <a href="/owner/dashboard" class="active">Dashboard</a>
+            <a href="/owner/customers">Customers</a>
+            <a href="/owner/employees">Employees</a>
+            <a href="/owner/branches">Branches</a>
+            <a href="/owner/supervisors">Supervisors</a>
+            <a href="/owner/wealth-managers">Wealth Managers</a>
+
+        </aside>
+
+        <!-- Main Dashboard -->
+        <main class="owner-content">
+
+            <h1>Owner Dashboard</h1>
+            <p>Overview of bank operations and records.</p>
+
+            <!-- Database Statistics -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <h3>Total Customers</h3>
+                    <h1>{{ stats.total_customers }}</h1>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Total Employees</h3>
+                    <h1>{{ stats.total_employees }}</h1>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Total Branches</h3>
+                    <h1>{{ stats.total_branches }}</h1>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Wealth Managers</h3>
+                    <h1>{{ stats.total_wealth_managers }}</h1>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Total Supervisors</h3>
+                    <h1>{{ stats.total_supervisors }}</h1>
+                </div>
+
+            </div>
+
+            <!-- Total Bank Balance -->
+            <section class="balance-card">
+
+                <h3>Total Customer Balances</h3>
+
+                <h1>${{ "{:,.2f}".format(stats.total_balance) }}</h1>
+
+                <p>Combined balance of all customer accounts</p>
+
+            </section>
+
+            <!-- Quick Actions -->
+            <section class="dashboard-card">
+
+                <h2>Quick Actions</h2>
+
+                <div class="quick-actions">
+
+                    <a href="/owner/customers" class="portal-button">
+                        Manage Customers
+                    </a>
+
+                    <a href="/owner/employees" class="portal-button">
+                        Manage Employees
+                    </a>
+
+                    <a href="/owner/branches" class="portal-button">
+                        Manage Branches
+                    </a>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Bank Management System</p>
+    </footer>
+
+</body>
+</html>

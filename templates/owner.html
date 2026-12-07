@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Owner Login</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h2>Bank Management System</h2>
+    </header>
+
+    <main class="login-container">
+
+        <div class="login-card">
+
+            <h1>Bank Owner Login</h1>
+
+            <p>Access the bank management dashboard.</p>
+
+            <form action="/owner/dashboard" method="GET">
+
+                <button type="submit" class="login-button">
+                    Login as Bank Owner
+                </button>
+
+            </form>
+
+            <a href="/" class="back-link">Back to Home</a>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Bank Management System</p>
+    </footer>
+
+</body>
+</html>
